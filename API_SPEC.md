@@ -2,7 +2,7 @@
 
 ## Base URL
 - **Local Dev:** `http://localhost:8000/api/v1`
-- **Staging / Prod:** `https://api.blindfold-ai.org/api/v1`
+- **Staging / Prod:** `https://api.dristikon-ai.org/api/v1`
 
 All requests except health checks require a Bearer token in the header:
 ```http

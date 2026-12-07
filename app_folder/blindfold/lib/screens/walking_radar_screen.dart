@@ -35,9 +35,25 @@ class _WalkingRadarScreenState extends State<WalkingRadarScreen> with WidgetsBin
   int _simulationIndex = 0;
   bool _isPaused = false;
 
+  static const ObstacleDetection pathClearObstacle = ObstacleDetection(
+    id: 'clear',
+    title: 'PATH CLEAR',
+    titleBengali: 'পথ পরিষ্কার',
+    category: 'clear',
+    confidence: 1.0,
+    distanceMeters: 5.0,
+    steps: 6,
+    zone: SpatialZone.center,
+    urgency: ObstacleUrgency.info,
+    advice: 'No immediate obstacles detected ahead. Walk freely.',
+    adviceBengali: 'সামনে কোনো বাধা নেই। নিশ্চিন্তে হাঁটুন।',
+    spokenText: 'Path clear ahead. Walk freely.',
+    spokenTextBengali: 'সামনে পথ পরিষ্কার। নিশ্চিন্তে হাঁটুন।',
+  );
+
   ObstacleDetection get _current {
-    if (_isLiveFeedActive && _liveObstacle != null) {
-      return _liveObstacle!;
+    if (_isLiveFeedActive) {
+      return _liveObstacle ?? pathClearObstacle;
     }
     return _defaultObstacles[_simulationIndex];
   }
@@ -99,7 +115,7 @@ class _WalkingRadarScreenState extends State<WalkingRadarScreen> with WidgetsBin
 
       final controller = CameraController(
         backCamera,
-        ResolutionPreset.medium,
+        ResolutionPreset.low,
         enableAudio: false,
         imageFormatGroup: ImageFormatGroup.jpeg,
       );
@@ -127,7 +143,7 @@ class _WalkingRadarScreenState extends State<WalkingRadarScreen> with WidgetsBin
 
   void _startLiveInferenceLoop() {
     _inferenceTimer?.cancel();
-    _inferenceTimer = Timer.periodic(const Duration(milliseconds: 400), (timer) {
+    _inferenceTimer = Timer.periodic(const Duration(milliseconds: 550), (timer) {
       if (!_isPaused && _isLiveFeedActive) {
         _captureAndProcessCameraFrame();
       }
@@ -164,10 +180,18 @@ class _WalkingRadarScreenState extends State<WalkingRadarScreen> with WidgetsBin
         final alertText = isBengali ? result.spokenAlertBengali : result.spokenAlert;
         final now = DateTime.now();
 
-        if (alertText != _lastSpokenAlert || now.difference(_lastSpeechTime).inSeconds >= 3) {
+        if (alertText != _lastSpokenAlert || now.difference(_lastSpeechTime).inSeconds >= 4) {
           _lastSpokenAlert = alertText;
           _lastSpeechTime = now;
           VoiceService.instance.speak(alertText, interrupt: result.primaryHazard!.urgency == ObstacleUrgency.critical);
+        }
+      } else {
+        if (_liveObstacle != null) {
+          setState(() {
+            _liveObstacle = null;
+            _liveHazards = [];
+          });
+          _lastSpokenAlert = '';
         }
       }
     } catch (e) {
@@ -430,9 +454,11 @@ class _WalkingRadarScreenState extends State<WalkingRadarScreen> with WidgetsBin
                                               ),
                                               const SizedBox(width: 6),
                                               Text(
-                                                _liveHazards.isNotEmpty
-                                                    ? "YOLOv8: ${_current.title} (${_liveHazards.length} IN VIEW)"
-                                                    : "YOLOv8: ${_current.title}",
+                                                _isLiveFeedActive
+                                                    ? (_liveObstacle != null
+                                                        ? "YOLOv8: ${_liveObstacle!.title} (${_liveHazards.length} IN VIEW)"
+                                                        : (isBengali ? "রাডার: পথ পরিষ্কার" : "RADAR: PATH CLEAR"))
+                                                    : "SIMULATION: ${_current.title}",
                                                 style: const TextStyle(
                                                   color: Colors.white,
                                                   fontSize: 11.5,
@@ -478,9 +504,9 @@ class _WalkingRadarScreenState extends State<WalkingRadarScreen> with WidgetsBin
                                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                         children: [
                                           Text(
-                                            isBengali
-                                                ? _current.distanceFormattedBengali
-                                                : _current.distanceFormatted,
+                                            _current.category == 'clear'
+                                                ? (isBengali ? "পথ মুক্ত" : "PATH CLEAR")
+                                                : (isBengali ? _current.distanceFormattedBengali : _current.distanceFormatted),
                                             style: TextStyle(
                                               color: urgencyColor,
                                               fontSize: 16,
@@ -488,9 +514,11 @@ class _WalkingRadarScreenState extends State<WalkingRadarScreen> with WidgetsBin
                                             ),
                                           ),
                                           Text(
-                                            isBengali
-                                                ? "আনুমানিক ${_current.stepsFormattedBengali}"
-                                                : "APPROX. ${_current.stepsFormatted}",
+                                            _current.category == 'clear'
+                                                ? (isBengali ? "নিরাপদ" : "SAFE")
+                                                : (isBengali
+                                                    ? "আনুমানিক ${_current.stepsFormattedBengali}"
+                                                    : "APPROX. ${_current.stepsFormatted}"),
                                             style: const TextStyle(
                                               color: Colors.white,
                                               fontSize: 13,

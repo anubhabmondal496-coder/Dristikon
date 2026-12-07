@@ -1,6 +1,6 @@
 # System Architecture (ARCHITECTURE.md)
 
-## Project: BlindFold (VisionMate)
+## Project: Dristikon
 **Overview:** Low-latency mobile-to-cloud vision pipeline built for real-time obstacle alerts and cash identification.
 
 ---

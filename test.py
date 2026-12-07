@@ -54,7 +54,7 @@ while cap.isOpened():
         cv2.LINE_AA
     )
 
-    cv2.imshow("BlindFold - Realtime Currency Scanner", display_frame)
+    cv2.imshow("Dristikon - Realtime Currency Scanner", display_frame)
 
     if cv2.waitKey(1) & 0xFF == ord('q'):
         break

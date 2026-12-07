@@ -1,7 +1,7 @@
-# BlindFold (VisionMate) 👁️🎙️
+# Dristikon (দৃষ্টিকোণ) 👁️🎙️
 
 <p align="center">
-  <img src="./Bengali_logo.png" alt="BlindFold Logo" width="240" />
+  <img src="./Bengali_logo.png" alt="Dristikon Logo" width="240" />
 </p>
 
 An audio-first vision assistant for visually impaired people. It uses lightweight on-device / edge CNNs to give instant voice alerts for obstacles and identify paper currency notes in real time.
@@ -19,7 +19,7 @@ White canes are great for ground-level detection within 1 meter, but they comple
 
 Existing apps either connect you to a live volunteer (long wait times, privacy issues with personal documents/money) or send frames to cloud vision LLMs that take 2-4 seconds to reply — far too slow when you're walking.
 
-BlindFold fixes this by running fast, lightweight vision models (YOLOv8-nano + MobileNetV3) designed to speak warnings into your ear before you take your next step.
+Dristikon fixes this by running fast, lightweight vision models (YOLOv8-nano + MobileNetV3) designed to speak warnings into your ear before you take your next step.
 
 ---
 
@@ -39,7 +39,7 @@ Here's the project spec and design breakdown:
 
 The UI is built around a **4-quadrant tactile layout** — no aiming at tiny buttons. You can tap anywhere in a quadrant or use simple swipes.
 
-![BlindFold Screen Flow](./docs/sketch.png)
+![Dristikon Screen Flow](./docs/sketch.png)
 
 - **Quadrant 1 (Top-Left):** Obstacle Guide (Continuous camera scan + spatial audio)
 - **Quadrant 2 (Top-Right):** Cash Identifier (Single-tap snap + spoken denomination)
@@ -47,7 +47,7 @@ The UI is built around a **4-quadrant tactile layout** — no aiming at tiny but
 - **Quadrant 4 (Bottom-Right):** Help & Emergency Contact
 
 Wireframe asset: [`docs/sketch.png`](./docs/sketch.png)  
-Live Miro Board: [Open BlindFold Wireframe & User Flow on Miro](https://miro.com/app/board/uXjVHjznca4=)
+Live Miro Board: [Open Dristikon Wireframe & User Flow on Miro](https://miro.com/app/board/uXjVHjznca4=)
 
 ---
 

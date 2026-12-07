@@ -1,5 +1,5 @@
 """
-BlindFold - Real-Time Obstacle & Person Distance Estimation
+Dristikon - Real-Time Obstacle & Person Distance Estimation
 Monocular Pinhole Geometric Distance Calculation with Audio Assistance (TTS)
 Supports: ['bench', 'bike', 'car', 'chair', 'dog', 'person', 'pothole', 'stairs', 'tree', 'zebra_crossing']
 """
@@ -145,7 +145,7 @@ def run_detector(model_path="Models/best.pt", camera_index=0, confidence_thresho
         # Fallback checks
         candidates = [
             Path("best.pt"),
-            Path("runs/detect/blindfold_nav_combined/weights/best.pt"),
+            Path("runs/detect/dristikon_nav_combined/weights/best.pt"),
             Path(__file__).parent / "Models" / "best.pt",
         ]
         for c in candidates:
@@ -156,9 +156,9 @@ def run_detector(model_path="Models/best.pt", camera_index=0, confidence_thresho
     if not resolved_path.exists():
         raise FileNotFoundError(f"Model file '{model_path}' not found!")
 
-    print(f"[BlindFold] Loading YOLO model from '{resolved_path}'...")
+    print(f"[Dristikon] Loading YOLO model from '{resolved_path}'...")
     model = YOLO(str(resolved_path))
-    print("[BlindFold] Model loaded successfully.")
+    print("[Dristikon] Model loaded successfully.")
 
     cap = cv2.VideoCapture(camera_index)
     if not cap.isOpened():
@@ -180,12 +180,12 @@ def run_detector(model_path="Models/best.pt", camera_index=0, confidence_thresho
     audio = AudioAlertSystem(speech_interval=2.5)
 
     print("\n" + "="*50)
-    print(" BlindFold Real-Time Distance & Obstacle Radar ")
+    print(" Dristikon Real-Time Distance & Obstacle Radar ")
     print(" Supports all 10 trained obstacle & hazard classes ")
     print(" Controls: [M] Mute/Unmute Audio | [Q] Exit ")
     print("="*50 + "\n")
 
-    audio.speak("BlindFold obstacle distance radar activated.")
+    audio.speak("Dristikon obstacle distance radar activated.")
 
     while cap.isOpened():
         ret, frame = cap.read()
@@ -307,7 +307,7 @@ def run_detector(model_path="Models/best.pt", camera_index=0, confidence_thresho
         # Top Status Bar (Tactile Clarity Slate HUD)
         cv2.rectangle(overlay, (0, 0), (w, 60), (15, 23, 42), -1)
         
-        title_text = "BLINDFOLD OBSTACLE RADAR"
+        title_text = "DRISTIKON OBSTACLE RADAR"
         cv2.putText(overlay, title_text, (20, 38), cv2.FONT_HERSHEY_SIMPLEX, 0.75, (255, 255, 255), 2, cv2.LINE_AA)
 
         # Audio status indicator
@@ -324,7 +324,7 @@ def run_detector(model_path="Models/best.pt", camera_index=0, confidence_thresho
         else:
             cv2.putText(overlay, "PATH CLEAR", (420, 38), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (44, 215, 120), 2, cv2.LINE_AA)
 
-        cv2.imshow("BlindFold - Real-Time Obstacle Distance Estimation", overlay)
+        cv2.imshow("Dristikon - Real-Time Obstacle Distance Estimation", overlay)
 
         key = cv2.waitKey(1) & 0xFF
         if key == ord('q'):
@@ -332,13 +332,13 @@ def run_detector(model_path="Models/best.pt", camera_index=0, confidence_thresho
         elif key == ord('m'):
             audio.enabled = not audio.enabled
             state_str = "unmuted" if audio.enabled else "muted"
-            print(f"[BlindFold] Audio {state_str}.")
+            print(f"[Dristikon] Audio {state_str}.")
 
     # Clean up
     audio.stop()
     cap.release()
     cv2.destroyAllWindows()
-    print("[BlindFold] Radar stream stopped.")
+    print("[Dristikon] Radar stream stopped.")
 
 
 if __name__ == "__main__":

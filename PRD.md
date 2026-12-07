@@ -1,6 +1,6 @@
 # Product Requirements Document (PRD)
 
-## Project: BlindFold (VisionMate)
+## Project: Dristikon
 **What it is:** Real-time audio companion helping visually impaired users navigate obstacles and identify cash safely.  
 **Author:** Anubhab  
 **Status:** In Progress (MVP Phase)

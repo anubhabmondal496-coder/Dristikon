@@ -25,11 +25,11 @@ void main() async {
   // Pre-initialize TTS service
   await VoiceService.instance.init();
 
-  runApp(const BlindFoldApp());
+  runApp(const DristikonApp());
 }
 
-class BlindFoldApp extends StatelessWidget {
-  const BlindFoldApp({super.key});
+class DristikonApp extends StatelessWidget {
+  const DristikonApp({super.key});
 
   @override
   Widget build(BuildContext context) {

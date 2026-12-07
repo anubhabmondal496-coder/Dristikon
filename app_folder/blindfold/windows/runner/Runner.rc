@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.example" "\0"
-            VALUE "FileDescription", "blindfold" "\0"
+            VALUE "FileDescription", "Dristikon" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "blindfold" "\0"
+            VALUE "InternalName", "dristikon" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 com.example. All rights reserved." "\0"
-            VALUE "OriginalFilename", "blindfold.exe" "\0"
-            VALUE "ProductName", "blindfold" "\0"
+            VALUE "OriginalFilename", "dristikon.exe" "\0"
+            VALUE "ProductName", "Dristikon" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

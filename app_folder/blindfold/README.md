@@ -1,6 +1,6 @@
-# blindfold
+# dristikon
 
-A new Flutter project.
+Dristikon assistive vision Flutter application.
 
 ## Getting Started
 

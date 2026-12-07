@@ -86,7 +86,7 @@ def main():
     flash_frames = 0
 
     print("\n" + "=" * 60)
-    print(" 📸 BLINDFOLD DATA COLLECTOR (CROPPED BOX CAPTURE)")
+    print(" 📸 DRISTIKON DATA COLLECTOR (CROPPED BOX CAPTURE)")
     print("=" * 60)
     print(" NOTE: Only the area INSIDE the box is saved, matching")
     print(" the tight banknote crops of the original dataset!")
@@ -188,7 +188,7 @@ def main():
             cv2.rectangle(display, (x1, y1), (x2, y2), (255, 255, 255), 8)
             flash_frames -= 1
 
-        cv2.imshow("BlindFold - Data Collector", display)
+        cv2.imshow("Dristikon - Data Collector", display)
 
         # Key Handling
         key = cv2.waitKey(1) & 0xFF

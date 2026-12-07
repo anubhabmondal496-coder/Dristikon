@@ -1,5 +1,5 @@
 """
-BlindFold - Vision & Distance Estimation Router
+Dristikon - Vision & Distance Estimation Router
 Handles camera frame upload for:
 1. Obstacle & Hazard distance detection (YOLOv8 + pinhole geometry)
 2. Banknote denomination classification (CNN)

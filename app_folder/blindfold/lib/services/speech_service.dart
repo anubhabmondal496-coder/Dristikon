@@ -186,8 +186,8 @@ class SpeechService {
       return VoiceIntentResult(
         type: VoiceIntentType.help,
         rawText: rawInput,
-        responseBengali: "ব্লাইন্ডফোল্ডে স্বাগতম। একবার ট্যাপ করলে অবস্ট্যাকল মোড, দুইবার ট্যাপ করলে কারেন্সি রিডার। আপনি মুখেও বলতে পারেন 'টাকা পরীক্ষা করো' বা 'সামনে কি আছে'।",
-        responseEnglish: "Welcome to BlindFold. Tap once for Obstacle Radar. Tap twice for Currency Reader. Or speak commands like 'scan money' or 'what is ahead'.",
+        responseBengali: "দৃষ্টিকোণে স্বাগতম। একবার ট্যাপ করলে অবস্ট্যাকল মোড, দুইবার ট্যাপ করলে কারেন্সি রিডার। আপনি মুখেও বলতে পারেন 'টাকা পরীক্ষা করো' বা 'সামনে কি আছে'।",
+        responseEnglish: "Welcome to Dristikon. Tap once for Obstacle Radar. Tap twice for Currency Reader. Or speak commands like 'scan money' or 'what is ahead'.",
       );
     }
 

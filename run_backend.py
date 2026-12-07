@@ -1,5 +1,5 @@
 """
-BlindFold - FastAPI Backend Runner
+Dristikon - FastAPI Backend Runner
 Launches the FastAPI server on port 8000.
 Usage:
     python run_backend.py
@@ -11,7 +11,7 @@ import uvicorn
 
 if __name__ == "__main__":
     print("=" * 60)
-    print(" Starting BlindFold FastAPI Assistive Server")
+    print(" Starting Dristikon FastAPI Assistive Server")
     print(" Host: http://0.0.0.0:8000")
     print(" Interactive Docs: http://localhost:8000/docs")
     print("=" * 60)

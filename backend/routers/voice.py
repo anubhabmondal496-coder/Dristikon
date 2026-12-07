@@ -1,5 +1,5 @@
 """
-BlindFold - Voice Assistant Router
+Dristikon - Voice Assistant Router
 Processes user speech intents, requests, and commands from the Voice Assistant Button.
 """
 

@@ -1,6 +1,6 @@
 # Project Roadmap (ROADMAP.md)
 
-## Project: BlindFold (VisionMate)
+## Project: Dristikon
 **Timeline:** 8-week phased rollout from foundational MVP to real-world user testing.
 
 ---

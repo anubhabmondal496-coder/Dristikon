@@ -1,6 +1,6 @@
 """
-BlindFold - First-Time User Guidance & Gesture Specification Router
-Derived from doc_for_blindfold.docx requirements.
+Dristikon - First-Time User Guidance & Gesture Specification Router
+Derived from project requirements.
 """
 
 from fastapi import APIRouter
@@ -17,7 +17,7 @@ class GuidanceResponse(BaseModel):
 @router.get("/first-time")
 def get_first_time_guidance(first_time: bool = True):
     welcome_text = (
-        "Welcome to BlindFold. This app assists your daily navigation and currency identification. "
+        "Welcome to Dristikon. This app assists your daily navigation and currency identification. "
         "Here are your primary controls: Single tap anywhere on the screen to activate Obstacle Radar mode. "
         "Double tap anywhere on the screen to activate Currency Reader mode. "
         "Use the large bottom button anytime to speak to your Voice Assistant. "

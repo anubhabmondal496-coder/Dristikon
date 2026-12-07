@@ -1,5 +1,5 @@
 """
-BlindFold - ML Model Inference & Spatial Distance Engine
+Dristikon - ML Model Inference & Spatial Distance Engine
 Loads YOLOv8 (Obstacle & Hazard detection) and CNN (Banknote classification).
 """
 

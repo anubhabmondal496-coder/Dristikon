@@ -87,7 +87,7 @@ def copy_and_remap(source_dir, prefix, class_map, is_val=False):
     print(f"Copied and remapped {total_copied} images from {source_dir.name} (prefix: {prefix})")
 
 def create_data_yaml():
-    yaml_content = f"""# Master BlindFold Combined Dataset
+    yaml_content = f"""# Master Dristikon Combined Dataset
 path: {OUTPUT_DIR.as_posix()}
 train: train/images
 val: valid/images

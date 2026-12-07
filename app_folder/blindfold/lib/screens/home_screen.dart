@@ -28,7 +28,7 @@ class _HomeScreenState extends State<HomeScreen> {
       );
     } else {
       VoiceService.instance.speak(
-        "Welcome to BlindFold. Single tap anywhere to start Obstacle Avoidance mode. Double tap anywhere to start Currency mode.",
+        "Welcome to Dristikon. Single tap anywhere to start Obstacle Avoidance mode. Double tap anywhere to start Currency mode.",
       );
     }
   }
@@ -100,7 +100,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              isBengali ? "দৃষ্টিকোণ" : "DRISHTIKON",
+                              isBengali ? "দৃষ্টিকোণ" : "DRISTIKON",
                               style: const TextStyle(
                                 color: AppTheme.textPrimary,
                                 fontSize: 22,

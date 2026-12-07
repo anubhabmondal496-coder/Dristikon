@@ -1,6 +1,6 @@
 # Requirements Specification (REQUIREMENTS.md)
 
-## Project: BlindFold (VisionMate)
+## Project: Dristikon
 **Target:** Fast, reliable assistive vision for daily indoor and outdoor navigation.
 
 ---
@@ -58,4 +58,4 @@
 
 - **User Setup:** User has an Android (10+) or iOS (15+) phone with a working camera and uses single-ear or bone-conduction headphones (so one ear is always free to hear street sounds).
 - **Compute:** Training runs on free/standard cloud GPUs (Google Colab / Kaggle). We're deliberately sticking to lightweight CNNs (<15M parameters) rather than massive 70B models that can't run cheaply or quickly.
-- **Safety Note:** BlindFold is an assistive companion, **not** a replacement for a white cane or guide dog. The onboarding flow reminds users to keep using their cane as their primary physical feeler.
+- **Safety Note:** Dristikon is an assistive companion, **not** a replacement for a white cane or guide dog. The onboarding flow reminds users to keep using their cane as their primary physical feeler.

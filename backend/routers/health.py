@@ -12,7 +12,7 @@ def health_check():
         "success": True,
         "data": {
             "status": "healthy",
-            "service": "BlindFold AI Vision & Distance API",
+            "service": "Dristikon AI Vision & Distance API",
             "uptime_seconds": uptime_seconds,
             "models": {
                 "yolo_obstacle_detector": "ready" if manager.is_yolo_loaded else "unloaded",

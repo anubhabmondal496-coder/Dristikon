@@ -1,5 +1,5 @@
 """
-BlindFold - User Preferences & Accessibility Settings Router
+Dristikon - User Preferences & Accessibility Settings Router
 """
 
 from fastapi import APIRouter

@@ -1,5 +1,5 @@
 """
-BlindFold - FastAPI Assistive Backend
+Dristikon - FastAPI Assistive Backend
 Provides real-time obstacle distance estimation, banknote classification,
 spoken voice assistant intent routing, and first-time user guidance.
 """
@@ -15,14 +15,14 @@ from backend.routers import health, guidance, vision, voice, users
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Preload YOLO & Currency models on startup for zero-latency first inference
-    print("[BlindFold Backend] Initializing ML models...")
+    print("[Dristikon Backend] Initializing ML models...")
     manager.load_models()
-    print("[BlindFold Backend] Models ready. Server is online.")
+    print("[Dristikon Backend] Models ready. Server is online.")
     yield
-    print("[BlindFold Backend] Shutting down...")
+    print("[Dristikon Backend] Shutting down...")
 
 app = FastAPI(
-    title="BlindFold Assistive Vision & Audio API",
+    title="Dristikon Assistive Vision & Audio API",
     description="Real-time monocular distance estimation, hazard detection, Indian currency recognition, and voice assistance for blind users.",
     version="1.0.0",
     lifespan=lifespan
@@ -62,8 +62,8 @@ app.include_router(users.router)
 @app.get("/")
 def root():
     return {
-        "service": "BlindFold AI Vision & Distance API",
+        "service": "Dristikon AI Vision & Distance API",
         "version": "1.0.0",
         "docs_url": "/docs",
-        "audio_friendly_message": "BlindFold service running. Ready for connection."
+        "audio_friendly_message": "Dristikon service running. Ready for connection."
     }

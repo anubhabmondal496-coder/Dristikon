@@ -20,11 +20,11 @@ def main():
         batch=16,
         device=device,
         workers=2,
-        name="blindfold_nav_combined"
+        name="dristikon_nav_combined"
     )
     
     print("\nTraining completed successfully!")
-    print("Best weights saved at: runs/detect/blindfold_nav_combined/weights/best.pt")
+    print("Best weights saved at: runs/detect/dristikon_nav_combined/weights/best.pt")
 
 if __name__ == "__main__":
     main()
