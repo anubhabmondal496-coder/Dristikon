@@ -51,6 +51,12 @@ Live Miro Board: [Open Dristikon Wireframe & User Flow on Miro](https://miro.com
 
 ---
 
+## Architecture & File Structure
+
+![Dristikon Architecture & File Structure](./File_strucre.png)
+
+---
+
 ## Tech Stack
 
 - **Mobile:** Flutter (Dart) — native TalkBack & VoiceOver support, fast camera stream access.
